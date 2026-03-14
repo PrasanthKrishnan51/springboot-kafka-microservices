@@ -1,0 +1,75 @@
+server:
+  port: 8081
+  # ADDED: Java 21 Virtual Threads — Tomcat uses VirtualThread executor
+  # Replaces thread-pool sizing; each request gets its own lightweight virtual thread
+  tomcat:
+    threads:
+      max: 200  # kept for fallback; virtual threads make this much less critical
+
+spring:
+  application:
+    name: user-service
+
+  # ADDED: Java 21 Virtual Thread support for Spring MVC
+  threads:
+    virtual:
+      enabled: true
+
+  data:
+    mongodb:
+      uri: ${MONGODB_URI:mongodb://localhost:27017/ecommerce_users}
+      auto-index-creation: true
+
+    # CHANGED: spring.redis → spring.data.redis (Boot 3.x)
+    redis:
+      host: ${REDIS_HOST:localhost}
+      port: ${REDIS_PORT:6379}
+      password: ${REDIS_PASSWORD:}
+      timeout: 2000ms
+      lettuce:
+        pool:
+          max-active: 10
+          max-idle: 5
+          min-idle: 1
+
+  kafka:
+    bootstrap-servers: ${KAFKA_BOOTSTRAP_SERVERS:localhost:9092}
+    producer:
+      key-serializer: org.apache.kafka.common.serialization.StringSerializer
+      value-serializer: org.springframework.kafka.support.serializer.JsonSerializer
+      properties:
+        spring.json.add.type.headers: false
+
+eureka:
+  client:
+    service-url:
+      defaultZone: ${EUREKA_URL:http://localhost:8761/eureka}
+    fetch-registry: true
+    register-with-eureka: true
+  instance:
+    prefer-ip-address: true
+
+jwt:
+  secret: ${JWT_SECRET:bXlTdXBlclNlY3JldEtleUZvckpXVFRva2VuU2lnbmluZzEyMzQ1Njc4OTA=}
+  access-token-expiration: 3600000
+  refresh-token-expiration: 604800000
+
+kafka:
+  topics:
+    user-registered: user.registered
+    user-updated: user.updated
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health, info, metrics
+  endpoint:
+    health:
+      show-details: always
+
+logging:
+  level:
+    com.ecommerce.userservice: DEBUG
+    org.springframework.security: INFO
+    org.springframework.data.mongodb: INFO

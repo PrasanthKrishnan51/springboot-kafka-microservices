@@ -20,6 +20,10 @@ HELP.md
 *.iws
 *.iml
 *.ipr
+*.class
+*.jar
+*.jar.original
+*.lst
 
 ### NetBeans ###
 /nbproject/private/

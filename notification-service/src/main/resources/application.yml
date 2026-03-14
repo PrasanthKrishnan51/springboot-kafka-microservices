@@ -1,0 +1,70 @@
+server:
+  port: 8083
+
+spring:
+  application:
+    name: notification-service
+
+  # ADDED: Java 21 Virtual Threads
+  threads:
+    virtual:
+      enabled: true
+
+  kafka:
+    bootstrap-servers: ${KAFKA_BOOTSTRAP_SERVERS:localhost:9092}
+    consumer:
+      group-id: notification-service-group
+      auto-offset-reset: earliest
+      enable-auto-commit: false
+      key-deserializer: org.apache.kafka.common.serialization.StringDeserializer
+      value-deserializer: org.springframework.kafka.support.serializer.JsonDeserializer
+      properties:
+        # CHANGED: spring.json.trusted.packages key unchanged but now also need:
+        spring.json.trusted.packages: "com.ecommerce.*,java.util"
+        spring.json.use.type.headers: false
+
+  mail:
+    host: ${MAIL_HOST:smtp.gmail.com}
+    port: ${MAIL_PORT:587}
+    username: ${MAIL_USERNAME:noreply@ecommerce.com}
+    password: ${MAIL_PASSWORD:changeme}
+    properties:
+      mail:
+        smtp:
+          auth: true
+          starttls:
+            enable: true
+            required: true
+
+eureka:
+  client:
+    service-url:
+      defaultZone: ${EUREKA_URL:http://localhost:8761/eureka}
+    fetch-registry: true
+    register-with-eureka: true
+  instance:
+    prefer-ip-address: true
+
+# CHANGED: spring.task.execution → spring.task.execution (same key, but
+# virtual threads make the pool mostly irrelevant for I/O tasks)
+spring.task.execution:
+  pool:
+    core-size: 5
+    max-size: 20
+    queue-capacity: 100
+  thread-name-prefix: notification-async-
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health, info, metrics
+  endpoint:
+    health:
+      show-details: always
+
+logging:
+  level:
+    com.ecommerce.notificationservice: DEBUG
+    org.springframework.kafka: INFO
+    org.apache.kafka: WARN
