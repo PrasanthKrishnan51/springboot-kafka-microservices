@@ -6,16 +6,22 @@ import org.springframework.data.annotation.Id;
 import org.springframework.data.annotation.LastModifiedDate;
 import org.springframework.data.mongodb.core.index.Indexed;
 import org.springframework.data.mongodb.core.mapping.Document;
+
 import java.math.BigDecimal;
 import java.time.LocalDateTime;
 import java.util.List;
 
 @Document(collection = "orders")
-@Data @NoArgsConstructor @AllArgsConstructor @Builder
+@Data
+@NoArgsConstructor
+@AllArgsConstructor
+@Builder
 public class Order {
 
-    @Id private String id;
-    @Indexed private String userId;
+    @Id
+    private String id;
+    @Indexed
+    private String userId;
     private String orderNumber;
 
     @Builder.Default
@@ -31,8 +37,10 @@ public class Order {
     private String paymentStatus;
     private String notes;
 
-    @CreatedDate  private LocalDateTime createdAt;
-    @LastModifiedDate private LocalDateTime updatedAt;
+    @CreatedDate
+    private LocalDateTime createdAt;
+    @LastModifiedDate
+    private LocalDateTime updatedAt;
     private LocalDateTime confirmedAt;
     private LocalDateTime shippedAt;
     private LocalDateTime deliveredAt;
@@ -42,7 +50,10 @@ public class Order {
         PENDING, CONFIRMED, PROCESSING, SHIPPED, DELIVERED, CANCELLED, REFUNDED
     }
 
-    @Data @NoArgsConstructor @AllArgsConstructor @Builder
+    @Data
+    @NoArgsConstructor
+    @AllArgsConstructor
+    @Builder
     public static class OrderItem {
         private String productId;
         private String productName;
@@ -52,7 +63,10 @@ public class Order {
         private BigDecimal totalPrice;
     }
 
-    @Data @NoArgsConstructor @AllArgsConstructor @Builder
+    @Data
+    @NoArgsConstructor
+    @AllArgsConstructor
+    @Builder
     public static class ShippingAddress {
         private String fullName;
         private String addressLine1;

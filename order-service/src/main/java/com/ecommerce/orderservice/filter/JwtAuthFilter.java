@@ -55,19 +55,11 @@ public class JwtAuthFilter extends OncePerRequestFilter {
             return;
         }
 
-        // Fallback: direct JWT validation (service-to-service calls)
         String authHeader = request.getHeader("Authorization");
         if (authHeader != null && authHeader.startsWith("Bearer ")) {
             try {
                 String token = authHeader.substring(7);
 
-                /*
-                 * CHANGED jjwt 0.12.x:
-                 *   .parserBuilder()            → .parser()
-                 *   .setSigningKey(key)          → .verifyWith(secretKey)
-                 *   .parseClaimsJws(token)       → .parseSignedClaims(token)
-                 *   .getBody()                   → .getPayload()
-                 */
                 Claims claims = Jwts.parser()
                         .verifyWith(signingKey)
                         .build()

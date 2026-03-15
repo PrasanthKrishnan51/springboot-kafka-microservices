@@ -46,19 +46,6 @@ public class UserEventPublisher {
     }
 
     private void send(String topic, String key, Object payload) {
-        /*
-         * CHANGED: Spring Kafka 3.x removed ListenableFuture.
-         * KafkaTemplate.send() now returns CompletableFuture<SendResult<K,V>>.
-         *
-         * OLD (2.x):
-         *   kafkaTemplate.send(...).addCallback(
-         *       new ListenableFutureCallback<SendResult<>>() {
-         *           onSuccess / onFailure
-         *       });
-         *
-         * NEW (3.x):
-         *   kafkaTemplate.send(...).whenComplete((result, ex) -> { ... });
-         */
         kafkaTemplate.send(topic, key, payload)
                 .whenComplete((result, ex) -> {
                     if (ex == null) {

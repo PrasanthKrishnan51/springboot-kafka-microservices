@@ -35,12 +35,6 @@ public class KafkaConsumerConfig {
         props.put(ConsumerConfig.AUTO_OFFSET_RESET_CONFIG,  "earliest");
         props.put(ConsumerConfig.ENABLE_AUTO_COMMIT_CONFIG,  false);
         props.put(ConsumerConfig.MAX_POLL_RECORDS_CONFIG,    10);
-        /*
-         * CHANGED: Spring Kafka 3.x — JsonDeserializer property names changed.
-         * OLD: JsonDeserializer.TRUSTED_PACKAGES  (string "spring.json.trusted.packages")
-         * NEW: same constant, but recommended to also set VALUE_DEFAULT_TYPE explicitly
-         *      and use ADD_TYPE_INFO_HEADERS=false on producer side (already done).
-         */
         props.put(JsonDeserializer.TRUSTED_PACKAGES,  "com.ecommerce.*,java.util");
         props.put(JsonDeserializer.VALUE_DEFAULT_TYPE, "java.util.LinkedHashMap");
         props.put(JsonDeserializer.USE_TYPE_INFO_HEADERS, false);
@@ -52,20 +46,9 @@ public class KafkaConsumerConfig {
         ConcurrentKafkaListenerContainerFactory<String, Object> factory =
                 new ConcurrentKafkaListenerContainerFactory<>();
         factory.setConsumerFactory(consumerFactory());
-
-        /*
-         * CHANGED: ContainerProperties.AckMode API unchanged, but
-         * Spring Kafka 3.x enforces that manual ACK must use MANUAL or MANUAL_IMMEDIATE.
-         * MANUAL_IMMEDIATE commits the offset immediately on acknowledgment call.
-         */
         factory.getContainerProperties().setAckMode(ContainerProperties.AckMode.MANUAL_IMMEDIATE);
         factory.setConcurrency(3);
         factory.getContainerProperties().setPollTimeout(3000);
-
-        /*
-         * ADDED: Observation support (Micrometer tracing via Spring Boot 3.x auto-config).
-         * Enables distributed tracing headers on Kafka consumer spans automatically.
-         */
         factory.getContainerProperties().setObservationEnabled(true);
 
         return factory;

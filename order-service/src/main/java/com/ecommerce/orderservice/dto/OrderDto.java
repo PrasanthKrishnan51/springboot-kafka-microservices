@@ -2,11 +2,16 @@ package com.ecommerce.orderservice.dto;
 
 import com.ecommerce.orderservice.entity.Order;
 import com.fasterxml.jackson.annotation.JsonInclude;
-import lombok.*;
-
-// CHANGED: javax.validation.constraints.* → jakarta.validation.constraints.*
 import jakarta.validation.Valid;
-import jakarta.validation.constraints.*;
+import jakarta.validation.constraints.DecimalMin;
+import jakarta.validation.constraints.Min;
+import jakarta.validation.constraints.NotBlank;
+import jakarta.validation.constraints.NotEmpty;
+import jakarta.validation.constraints.NotNull;
+import lombok.AllArgsConstructor;
+import lombok.Builder;
+import lombok.Data;
+import lombok.NoArgsConstructor;
 
 import java.math.BigDecimal;
 import java.time.LocalDateTime;
@@ -14,7 +19,10 @@ import java.util.List;
 
 public class OrderDto {
 
-    @Data @Builder @NoArgsConstructor @AllArgsConstructor
+    @Data
+    @Builder
+    @NoArgsConstructor
+    @AllArgsConstructor
     public static class CreateOrderRequest {
         @NotBlank(message = "User ID is required")
         private String userId;
@@ -31,7 +39,10 @@ public class OrderDto {
         private String notes;
     }
 
-    @Data @Builder @NoArgsConstructor @AllArgsConstructor
+    @Data
+    @Builder
+    @NoArgsConstructor
+    @AllArgsConstructor
     public static class OrderItemRequest {
         @NotBlank(message = "Product ID is required")
         private String productId;
@@ -49,26 +60,41 @@ public class OrderDto {
         private BigDecimal unitPrice;
     }
 
-    @Data @Builder @NoArgsConstructor @AllArgsConstructor
+    @Data
+    @Builder
+    @NoArgsConstructor
+    @AllArgsConstructor
     public static class ShippingAddressRequest {
-        @NotBlank private String fullName;
-        @NotBlank private String addressLine1;
+        @NotBlank
+        private String fullName;
+        @NotBlank
+        private String addressLine1;
         private String addressLine2;
-        @NotBlank private String city;
-        @NotBlank private String state;
-        @NotBlank private String zipCode;
-        @NotBlank private String country;
+        @NotBlank
+        private String city;
+        @NotBlank
+        private String state;
+        @NotBlank
+        private String zipCode;
+        @NotBlank
+        private String country;
         private String phone;
     }
 
-    @Data @Builder @NoArgsConstructor @AllArgsConstructor
+    @Data
+    @Builder
+    @NoArgsConstructor
+    @AllArgsConstructor
     public static class UpdateOrderStatusRequest {
         @NotNull(message = "Status is required")
         private Order.OrderStatus status;
         private String notes;
     }
 
-    @Data @Builder @NoArgsConstructor @AllArgsConstructor
+    @Data
+    @Builder
+    @NoArgsConstructor
+    @AllArgsConstructor
     @JsonInclude(JsonInclude.Include.NON_NULL)
     public static class OrderResponse {
         private String id;

@@ -49,15 +49,6 @@ public class JwtService {
     }
 
     private String buildToken(Map<String, Object> extraClaims, String subject, long expiration) {
-        /*
-         * CHANGED jjwt 0.12.x:
-         *   Jwts.builder()
-         *     .setClaims()       → .claims()  (or .claim(k,v))
-         *     .setSubject()      → .subject()
-         *     .setIssuedAt()     → .issuedAt()
-         *     .setExpiration()   → .expiration()
-         *     .signWith(key, alg)→ .signWith(key)  (alg inferred from key type)
-         */
         return Jwts.builder()
                 .claims(extraClaims)
                 .subject(subject)
@@ -72,7 +63,6 @@ public class JwtService {
     }
 
     public Claims extractAllClaims(String token) {
-        // CHANGED: parserBuilder() → parser(), parseClaimsJws() → parseSignedClaims(), getBody() → getPayload()
         return Jwts.parser()
                 .verifyWith(signingKey)
                 .build()

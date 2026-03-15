@@ -1,11 +1,22 @@
 package com.ecommerce.notificationservice.dto;
 
-import lombok.*;
+import lombok.AllArgsConstructor;
+import lombok.Builder;
+import lombok.Data;
+import lombok.NoArgsConstructor;
+
 import java.math.BigDecimal;
+
 
 public class NotificationEvent {
 
-    @Data @NoArgsConstructor @AllArgsConstructor
+    private NotificationEvent() {
+    }
+
+
+    @Data
+    @NoArgsConstructor
+    @AllArgsConstructor
     public static class OrderEvent {
         private String eventType;
         private String orderId;
@@ -17,7 +28,9 @@ public class NotificationEvent {
         private long timestamp;
     }
 
-    @Data @NoArgsConstructor @AllArgsConstructor
+    @Data
+    @NoArgsConstructor
+    @AllArgsConstructor
     public static class UserEvent {
         private String eventType;
         private String userId;
@@ -28,7 +41,10 @@ public class NotificationEvent {
         private long timestamp;
     }
 
-    @Data @Builder @NoArgsConstructor @AllArgsConstructor
+    @Data
+    @Builder
+    @NoArgsConstructor
+    @AllArgsConstructor
     public static class EmailPayload {
         private String to;
         private String subject;

@@ -43,12 +43,7 @@ COPY --from=extractor /app/spring-boot-loader/    ./
 COPY --from=extractor /app/snapshot-dependencies/ ./
 COPY --from=extractor /app/application/           ./
 
-# CHANGED: Java 21 JVM flags
-# - Removed: -XX:+UseG1GC  (ZGC is better default for latency-sensitive services on Java 21)
-# - Added:   -XX:+UseZGC   (low-pause GC, excellent for microservices)
-# - Added:   -XX:+ZGenerational (Java 21 Generational ZGC — experimental but stable)
-# - Kept:    UseContainerSupport + MaxRAMPercentage (container-aware heap sizing)
-# - Kept:    HeapDumpOnOutOfMemoryError for production diagnostics
+
 ENV JAVA_OPTS="-XX:+UseContainerSupport \
                -XX:MaxRAMPercentage=75.0 \
                -XX:+UseZGC \

@@ -16,7 +16,6 @@ import java.util.Map;
 @Configuration
 public class RedisConfig {
 
-    // CHANGED: spring.redis → spring.data.redis (Boot 3.x)
     @Value("${spring.data.redis.host:localhost}") private String redisHost;
     @Value("${spring.data.redis.port:6379}")      private int    redisPort;
 

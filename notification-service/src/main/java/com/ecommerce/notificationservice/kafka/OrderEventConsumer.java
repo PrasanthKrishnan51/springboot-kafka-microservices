@@ -6,16 +6,6 @@ import com.fasterxml.jackson.databind.ObjectMapper;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.kafka.annotation.KafkaListener;
-/*
- * CHANGED: Acknowledgment import path moved in Spring Kafka 3.x.
- * OLD: org.springframework.kafka.support.Acknowledgment
- * NEW: org.springframework.kafka.support.Acknowledgment  ← same package, but
- *      the underlying mechanism changed; you must NOT call ack.acknowledge()
- *      outside the listener thread in MANUAL_IMMEDIATE mode.
- *
- * Also CHANGED: @Header imports stay the same (Spring Messaging).
- * KafkaHeaders constants are unchanged.
- */
 import org.springframework.kafka.support.Acknowledgment;
 import org.springframework.kafka.support.KafkaHeaders;
 import org.springframework.messaging.handler.annotation.Header;
@@ -40,7 +30,7 @@ public class OrderEventConsumer {
     public void handleOrderEvent(
             @Payload Map<String, Object> payload,
             @Header(KafkaHeaders.RECEIVED_TOPIC)        String topic,
-            @Header(KafkaHeaders.RECEIVED_PARTITION)    int partition,   // CHANGED: RECEIVED_PARTITION_ID → RECEIVED_PARTITION
+            @Header(KafkaHeaders.RECEIVED_PARTITION)    int partition,
             @Header(KafkaHeaders.OFFSET)                long offset,
             Acknowledgment acknowledgment) {
 
@@ -58,14 +48,11 @@ public class OrderEventConsumer {
                 case "ORDER_CANCELLED"      -> handleOrderCancelled(event);
                 default -> log.warn("Unhandled event type: {}", event.getEventType());
             }
-
-            // Acknowledge only after successful processing
             acknowledgment.acknowledge();
             log.debug("Event acknowledged for order={}", event.getOrderNumber());
 
         } catch (Exception e) {
             log.error("Error processing order event from topic={}. Error: {}", topic, e.getMessage(), e);
-            // Do NOT acknowledge — Kafka will redeliver based on consumer config
         }
     }
 

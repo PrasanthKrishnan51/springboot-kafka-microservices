@@ -13,7 +13,10 @@ import java.util.Set;
 
 public class UserDto {
 
-    @Data @Builder @NoArgsConstructor @AllArgsConstructor
+    @Data
+    @Builder
+    @NoArgsConstructor
+    @AllArgsConstructor
     public static class RegisterRequest {
         @NotBlank(message = "Username is required")
         @Size(min = 3, max = 50)
@@ -36,7 +39,10 @@ public class UserDto {
         private String phone;
     }
 
-    @Data @Builder @NoArgsConstructor @AllArgsConstructor
+    @Data
+    @Builder
+    @NoArgsConstructor
+    @AllArgsConstructor
     public static class LoginRequest {
         @NotBlank(message = "Username is required")
         private String username;
@@ -45,7 +51,10 @@ public class UserDto {
         private String password;
     }
 
-    @Data @Builder @NoArgsConstructor @AllArgsConstructor
+    @Data
+    @Builder
+    @NoArgsConstructor
+    @AllArgsConstructor
     @JsonInclude(JsonInclude.Include.NON_NULL)
     public static class AuthResponse {
         private String accessToken;
@@ -55,7 +64,10 @@ public class UserDto {
         private UserResponse user;
     }
 
-    @Data @Builder @NoArgsConstructor @AllArgsConstructor
+    @Data
+    @Builder
+    @NoArgsConstructor
+    @AllArgsConstructor
     @JsonInclude(JsonInclude.Include.NON_NULL)
     public static class UserResponse {
         private String id;
@@ -69,21 +81,34 @@ public class UserDto {
         private LocalDateTime lastLoginAt;
     }
 
-    @Data @Builder @NoArgsConstructor @AllArgsConstructor
+    @Data
+    @Builder
+    @NoArgsConstructor
+    @AllArgsConstructor
     public static class UpdateProfileRequest {
         private String firstName;
         private String lastName;
         private String phone;
     }
 
-    @Data @Builder @NoArgsConstructor @AllArgsConstructor
+    @Data
+    @Builder
+    @NoArgsConstructor
+    @AllArgsConstructor
     public static class ChangePasswordRequest {
-        @NotBlank private String currentPassword;
-        @NotBlank @Size(min = 8) private String newPassword;
+        @NotBlank
+        private String currentPassword;
+        @NotBlank
+        @Size(min = 8)
+        private String newPassword;
     }
 
-    @Data @Builder @NoArgsConstructor @AllArgsConstructor
+    @Data
+    @Builder
+    @NoArgsConstructor
+    @AllArgsConstructor
     public static class RefreshTokenRequest {
-        @NotBlank private String refreshToken;
+        @NotBlank
+        private String refreshToken;
     }
 }

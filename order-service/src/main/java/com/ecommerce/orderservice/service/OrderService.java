@@ -152,7 +152,6 @@ public class OrderService {
         log.info("Order {} cancelled by user: {}", order.getOrderNumber(), userId);
     }
 
-    // ──────────── Private helpers ────────────
 
     private String generateOrderNumber() {
         return "ORD-" + UUID.randomUUID().toString().substring(0, 8).toUpperCase();

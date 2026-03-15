@@ -16,9 +16,7 @@ RUN --mount=type=cache,target=/root/.m2 \
     mvn clean package -DskipTests -B
 
 # ─── Stage 2: Extract layered JAR ─────────────────────────────────────────────
-# ADDED: Spring Boot layered JAR extraction for optimal Docker layer caching.
-# Splits the fat JAR into 4 layers (dependencies, spring-boot-loader,
-# snapshot-dependencies, application) so that only changed layers are rebuilt.
+
 FROM eclipse-temurin:21-jre-alpine AS extractor
 # CHANGED: eclipse-temurin:11-jre-alpine → eclipse-temurin:21-jre-alpine
 
@@ -43,12 +41,7 @@ COPY --from=extractor /app/spring-boot-loader/    ./
 COPY --from=extractor /app/snapshot-dependencies/ ./
 COPY --from=extractor /app/application/           ./
 
-# CHANGED: Java 21 JVM flags
-# - Removed: -XX:+UseG1GC  (ZGC is better default for latency-sensitive services on Java 21)
-# - Added:   -XX:+UseZGC   (low-pause GC, excellent for microservices)
-# - Added:   -XX:+ZGenerational (Java 21 Generational ZGC — experimental but stable)
-# - Kept:    UseContainerSupport + MaxRAMPercentage (container-aware heap sizing)
-# - Kept:    HeapDumpOnOutOfMemoryError for production diagnostics
+
 ENV JAVA_OPTS="-XX:+UseContainerSupport \
                -XX:MaxRAMPercentage=75.0 \
                -XX:+UseZGC \
@@ -59,5 +52,4 @@ ENV JAVA_OPTS="-XX:+UseContainerSupport \
 
 EXPOSE 8080
 
-# CHANGED: Spring Boot 3.x layered JAR entry point uses JarLauncher
 ENTRYPOINT ["sh", "-c", "java $JAVA_OPTS org.springframework.boot.loader.launch.JarLauncher"]

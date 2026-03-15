@@ -14,7 +14,6 @@ import org.springframework.security.web.authentication.UsernamePasswordAuthentic
 
 @Configuration
 @EnableWebSecurity
-// CHANGED: @EnableGlobalMethodSecurity(prePostEnabled=true) → @EnableMethodSecurity
 @EnableMethodSecurity
 @RequiredArgsConstructor
 public class SecurityConfig {
@@ -23,12 +22,7 @@ public class SecurityConfig {
 
     @Bean
     public SecurityFilterChain securityFilterChain(HttpSecurity http) throws Exception {
-        /*
-         * CHANGED: Full lambda DSL migration (same as user-service)
-         * antMatchers → requestMatchers
-         * authorizeRequests → authorizeHttpRequests
-         * .and() chaining → lambda blocks
-         */
+
         http
             .csrf(AbstractHttpConfigurer::disable)
             .authorizeHttpRequests(auth -> auth

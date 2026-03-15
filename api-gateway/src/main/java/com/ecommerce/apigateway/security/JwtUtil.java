@@ -27,13 +27,6 @@ public class JwtUtil {
     }
 
     public Claims extractAllClaims(String token) {
-        /*
-         * CHANGED jjwt 0.11 → 0.12:
-         *   Jwts.parserBuilder()           → Jwts.parser()
-         *   .setSigningKey(key)            → .verifyWith(secretKey)
-         *   .parseClaimsJws(token)         → .parseSignedClaims(token)
-         *   .getBody()                     → .getPayload()
-         */
         return Jwts.parser()
                 .verifyWith(signingKey)
                 .build()
